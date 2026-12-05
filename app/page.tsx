@@ -28,20 +28,18 @@ export default function LandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav className="topo">
-        <Link href="/" style={{ fontWeight: 600 }}>Família Educa</Link>
-        <div>
-          <Link href="/login">Entrar</Link>
-        </div>
+        <Link href="/" className="logo">Família Educa</Link>
+        <Link href="/login" className="btn btn-azul btn-auto">Entrar</Link>
       </nav>
 
       <header className="hero secao">
         <div className="wrap">
-          <span className="selo">R$3 por consulta · sem mensalidade</span>
-          <h1>Seu filho trancou a porta? Saiba o que fazer agora.</h1>
+          <span className="selo">Para mães e pais · R$3 por consulta · sem mensalidade</span>
+          <h1>Mãe, pai: tire suas dúvidas sobre seu filho agora.</h1>
           <p>
-            Descreva a situação e receba, em minutos, um caminho prático: o que está por trás do
-            comportamento, como agir hoje e como construir algo mais sólido. Ajuda na hora, sem
-            esperar semanas.
+            O Família Educa é o site onde mães e pais tiram dúvidas sobre os filhos. Descreva a
+            situação, como “meu filho trancou a porta”, e receba em minutos um caminho prático: o
+            que está por trás do comportamento e como agir hoje.
           </p>
           <div className="acoes">
             <Link href="/cadastro" className="btn btn-azul btn-auto">Fazer minha consulta</Link>
@@ -52,6 +50,14 @@ export default function LandingPage() {
 
       <section className="secao secao-clara">
         <div className="wrap">
+          <h2>Feito para mães e pais</h2>
+          <p className="intro">Dúvidas do dia a dia na criação de filhos e adolescentes, respondidas na hora:</p>
+          <ul className="para-quem">
+            <li>Meu filho se isola e não conversa comigo</li>
+            <li>Ele só quer saber de celular e jogos</li>
+            <li>Está mal na escola e desanimado</li>
+            <li>Mente, desafia e não aceita limites</li>
+          </ul>
           <h2>20 opiniões. 0 respostas.</h2>
           <p className="intro">
             Você pergunta no grupo da família e recebe conselhos que se contradizem. O terapeuta só

@@ -6,12 +6,12 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://familiaeduca.com.br'),
-  title: 'Família Educa — Orientação prática para pais, na hora | R$3 por consulta',
+  title: 'Família Educa — Tire dúvidas sobre seus filhos, para mães e pais | R$3 por consulta',
   description:
     'Descreva a situação com seu filho e receba orientação prática, baseada em desenvolvimento infantil e adolescente. R$3 por consulta, pago por Pix. Sem mensalidade.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Família Educa — Orientação prática para pais, na hora',
+    title: 'Família Educa — Tire dúvidas sobre seus filhos, para mães e pais',
     description: 'R$3 por consulta, sem mensalidade. Ajuda na hora, sem esperar semanas.',
     type: 'website',
     locale: 'pt_BR',
