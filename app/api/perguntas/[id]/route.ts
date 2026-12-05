@@ -24,5 +24,9 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     textoResposta: pergunta.textoResposta,
     categoria: pergunta.categoria,
     criadoEm: pergunta.criadoEm,
+    pix:
+      pergunta.status === 'pendente' && pergunta.pixCopiaCola
+        ? { copiaCola: pergunta.pixCopiaCola, qrBase64: pergunta.pixQrBase64, expiraEm: pergunta.pixExpiraEm }
+        : null,
   });
 }

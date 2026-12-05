@@ -66,7 +66,7 @@ export default function LandingPage() {
           <p className="intro">Três passos, sem cadastro complicado.</p>
           <div className="grid grid-3">
             <div className="card"><span className="num">01</span><h3>Descreva</h3><p>Conte em poucas frases o que está acontecendo com seu filho.</p></div>
-            <div className="card"><span className="num">02</span><h3>Pague R$3</h3><p>Pix, cartão ou boleto, em poucos segundos.</p></div>
+            <div className="card"><span className="num">02</span><h3>Pague R$3</h3><p>Pix, com QR Code ou copia e cola.</p></div>
             <div className="card"><span className="num">03</span><h3>Receba a orientação</h3><p>Um caminho estruturado e personalizado, fundamentado em especialistas reconhecidos.</p></div>
           </div>
         </div>

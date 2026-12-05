@@ -34,8 +34,7 @@ export default function PainelPage() {
       return;
     }
 
-    // Redireciona para o checkout do Mercado Pago
-    window.location.href = dados.checkoutUrl;
+    router.push(`/painel/aguardando/${dados.questionId}`);
   }
 
   return (
@@ -44,7 +43,7 @@ export default function PainelPage() {
         <h1>Descreva a situação</h1>
         <p className="subtitulo">
           Conte com suas palavras o que está acontecendo com seu filho adolescente.
-          Quanto mais contexto, melhor a orientação. Custo: R$ 3,00 por consulta.
+          Quanto mais contexto, melhor a orientação. Custo: R$ 3,00 por consulta, pago por Pix.
         </p>
 
         {erro && <div className="erro">{erro}</div>}

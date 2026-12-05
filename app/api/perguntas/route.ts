@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { preferenceClient, PRECO_CONSULTA } from '@/lib/mercadopago';
+import { paymentClient, PRECO_CONSULTA } from '@/lib/mercadopago';
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -27,31 +27,38 @@ export async function POST(req: NextRequest) {
   });
 
   const baseUrl = process.env.NEXTAUTH_URL as string;
+  const expira = new Date(Date.now() + 30 * 60 * 1000);
 
-  const preferencia = await preferenceClient.create({
-    body: {
-      items: [
-        {
-          id: String(pergunta.id),
-          title: 'Consulta de orientação parental',
-          quantity: 1,
-          unit_price: PRECO_CONSULTA,
-          currency_id: 'BRL',
-        },
-      ],
-      external_reference: String(pergunta.id),
-      notification_url: `${baseUrl}/api/webhooks/mercadopago`,
-      back_urls: {
-        success: `${baseUrl}/painel/aguardando/${pergunta.id}`,
-        pending: `${baseUrl}/painel/aguardando/${pergunta.id}`,
-        failure: `${baseUrl}/painel`,
+  try {
+    const pagamento = await paymentClient.create({
+      body: {
+        transaction_amount: PRECO_CONSULTA,
+        description: 'Consulta de orientação parental',
+        payment_method_id: 'pix',
+        payer: { email: session.user.email as string },
+        external_reference: String(pergunta.id),
+        notification_url: `${baseUrl}/api/webhooks/mercadopago`,
+        date_of_expiration: expira.toISOString().replace('Z', '-00:00'),
       },
-      auto_return: 'approved',
-    },
-  });
+      requestOptions: { idempotencyKey: `pergunta-${pergunta.id}` },
+    });
 
-  return NextResponse.json({
-    questionId: pergunta.id,
-    checkoutUrl: preferencia.init_point,
-  });
+    const dados = pagamento.point_of_interaction?.transaction_data;
+    if (!dados?.qr_code) throw new Error('Mercado Pago não retornou o Pix.');
+
+    await prisma.question.update({
+      where: { id: pergunta.id },
+      data: {
+        pixCopiaCola: dados.qr_code,
+        pixQrBase64: dados.qr_code_base64 ?? null,
+        pixExpiraEm: expira,
+      },
+    });
+
+    return NextResponse.json({ questionId: pergunta.id });
+  } catch (erro) {
+    console.error('Erro ao gerar Pix:', erro);
+    await prisma.question.update({ where: { id: pergunta.id }, data: { status: 'erro' } });
+    return NextResponse.json({ erro: 'Não foi possível gerar o Pix. Tente novamente.' }, { status: 502 });
+  }
 }

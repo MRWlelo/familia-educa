@@ -57,23 +57,26 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, aviso: 'pergunta não encontrada' });
   }
 
-  // Idempotência: se este payment_id já foi processado, não faz nada de novo.
+  // Pix chega primeiro como "pending" e depois como "approved": atualiza o mesmo registro.
   const pagamentoExistente = await prisma.payment.findFirst({
     where: { mercadopagoPaymentId: String(paymentId) },
   });
   if (pagamentoExistente) {
-    return NextResponse.json({ ok: true, aviso: 'já processado' });
+    await prisma.payment.update({
+      where: { id: pagamentoExistente.id },
+      data: { status: statusMP ?? 'desconhecido', webhookPayload: pagamentoMP as unknown as object },
+    });
+  } else {
+    await prisma.payment.create({
+      data: {
+        questionId: pergunta.id,
+        mercadopagoPaymentId: String(paymentId),
+        valor: pagamentoMP.transaction_amount ?? 0,
+        status: statusMP ?? 'desconhecido',
+        webhookPayload: pagamentoMP as unknown as object,
+      },
+    });
   }
-
-  await prisma.payment.create({
-    data: {
-      questionId: pergunta.id,
-      mercadopagoPaymentId: String(paymentId),
-      valor: pagamentoMP.transaction_amount ?? 0,
-      status: statusMP ?? 'desconhecido',
-      webhookPayload: pagamentoMP as unknown as object,
-    },
-  });
 
   if (statusMP === 'approved' && pergunta.status === 'pendente') {
     await prisma.question.update({
