@@ -1,0 +1,103 @@
+{
+  "_observacao": "Cada categoria lista especialistas cuja contribuição é ampla e bem documentada o suficiente para ser citada como 'linha de pensamento'. O campo 'conceito' é o único ângulo que o modelo pode associar ao nome — nunca uma citação literal ou posição não documentada publicamente.",
+
+  "conflito_de_autoridade": [
+    { "nome": "Diana Baumrind", "conceito": "estilos parentais (autoritativo, autoritário, permissivo, negligente)" },
+    { "nome": "Haim Ginott", "conceito": "comunicação respeitosa entre pais e filhos, validação emocional" },
+    { "nome": "Rudolf Dreikurs", "conceito": "lógica das consequências naturais e busca de pertencimento por trás do comportamento" },
+    { "nome": "Alfie Kohn", "conceito": "crítica a recompensas e punições como controle externo" },
+    { "nome": "Laurence Steinberg", "conceito": "autonomia e autoridade parental na adolescência" },
+    { "nome": "Tania Zagury", "conceito": "limites e autoridade parental no contexto brasileiro" }
+  ],
+
+  "baixo_desempenho_escolar": [
+    { "nome": "Carol Dweck", "conceito": "mindset de crescimento vs. mindset fixo" },
+    { "nome": "Howard Gardner", "conceito": "inteligências múltiplas, formas diversas de competência" },
+    { "nome": "Lev Vygotsky", "conceito": "zona de desenvolvimento proximal e aprendizagem mediada" },
+    { "nome": "Telma Weisz", "conceito": "processo de alfabetização e dificuldades de aprendizagem" },
+    { "nome": "Peter Gray", "conceito": "motivação intrínseca e aprendizagem autodirigida" },
+    { "nome": "Yves de La Taille", "conceito": "desenvolvimento cognitivo e moral aplicado à vida escolar" }
+  ],
+
+  "isolamento_social": [
+    { "nome": "Laurence Steinberg", "conceito": "papel dos pares na adolescência e desenvolvimento social" },
+    { "nome": "Jean Twenge", "conceito": "isolamento social ligado a mudanças geracionais e tecnologia" },
+    { "nome": "Tracy Vaillancourt", "conceito": "dinâmicas de bullying e exclusão social" },
+    { "nome": "Daniel Siegel", "conceito": "necessidade de conexão e integração social no cérebro adolescente" },
+    { "nome": "Ana Beatriz Barbosa Silva", "conceito": "sofrimento social e bullying em contexto brasileiro" },
+    { "nome": "Barbara Rogoff", "conceito": "desenvolvimento social mediado pela cultura e comunidade" }
+  ],
+
+  "uso_de_tela": [
+    { "nome": "Jean Twenge", "conceito": "relação entre uso de telas e saúde mental de adolescentes" },
+    { "nome": "Sheri Madigan", "conceito": "apego e uso de mídia digital na infância" },
+    { "nome": "Daniel Siegel", "conceito": "regulação emocional e estímulos digitais" },
+    { "nome": "Peter Gray", "conceito": "equilíbrio entre tempo de tela e brincar livre" },
+    { "nome": "Dorothy Singer", "conceito": "psicologia do brincar e uso do tempo livre" }
+  ],
+
+  "mentira_e_confianca": [
+    { "nome": "Haim Ginott", "conceito": "comunicação sem julgamento como base da confiança" },
+    { "nome": "Rudolf Dreikurs", "conceito": "comportamento como busca de objetivo, não como 'maldade'" },
+    { "nome": "Peter Fonagy", "conceito": "mentalização — entender o estado mental por trás da ação" },
+    { "nome": "Bruce Perry", "conceito": "comportamentos defensivos ligados a insegurança ou medo" },
+    { "nome": "Rosely Sayão", "conceito": "confiança e diálogo entre pais e adolescentes no contexto brasileiro" }
+  ],
+
+  "saude_mental_ansiedade_humor": [
+    { "nome": "Jean Twenge", "conceito": "tendências geracionais em ansiedade e depressão adolescente" },
+    { "nome": "Daniel Siegel", "conceito": "neurobiologia interpessoal e regulação emocional" },
+    { "nome": "Bruce Perry", "conceito": "impacto do estresse e trauma no desenvolvimento cerebral" },
+    { "nome": "Gustavo Estanislau", "conceito": "saúde mental infantojuvenil em contexto brasileiro (SUS)" },
+    { "nome": "Ellen Leibenluft", "conceito": "irritabilidade e transtornos de humor em jovens" },
+    { "nome": "Joan Luby", "conceito": "sinais precoces de depressão e humor na infância" },
+    { "nome": "Christina Bethell", "conceito": "experiências positivas na infância como fator protetor" }
+  ],
+
+  "ansiedade_toc_especificos": [
+    { "nome": "Judith Rapoport", "conceito": "TOC infantil e padrões de pensamento ansioso" },
+    { "nome": "Koraly Pérez-Edgar", "conceito": "temperamento ansioso e desenvolvimento" },
+    { "nome": "Nim Tottenham", "conceito": "neurociência do desenvolvimento emocional e ansiedade" }
+  ],
+
+  "tdah_e_neurodesenvolvimento": [
+    { "nome": "Samuele Cortese", "conceito": "TDAH, atenção e regulação do sono" },
+    { "nome": "Maite Ferrin", "conceito": "TDAH e funcionamento neurodesenvolvimental" },
+    { "nome": "Hesham Hamoda", "conceito": "psiquiatria infantil e neurodesenvolvimento (prática clínica)" }
+  ],
+
+  "autismo_neurodivergencia": [
+    { "nome": "Simon Baron-Cohen", "conceito": "perfil cognitivo e social do espectro autista" },
+    { "nome": "Uta Frith", "conceito": "cognição e processamento no autismo" },
+    { "nome": "Francesca Happé", "conceito": "diversidade cognitiva no espectro autista" },
+    { "nome": "Catherine Lord", "conceito": "diagnóstico e trajetória desenvolvimental no autismo" },
+    { "nome": "Ami Klin", "conceito": "atenção social precoce e autismo" },
+    { "nome": "Guilherme V. Polanczyk", "conceito": "diagnóstico precoce em psiquiatria da infância no Brasil" }
+  ],
+
+  "trauma_e_apego": [
+    { "nome": "Bruce Perry", "conceito": "trauma e desenvolvimento cerebral infantil" },
+    { "nome": "Mary Main", "conceito": "padrões de apego, incluindo apego desorganizado" },
+    { "nome": "Alan Sroufe", "conceito": "continuidade do apego ao longo do desenvolvimento" },
+    { "nome": "Peter Fonagy", "conceito": "mentalização e vínculo de apego" },
+    { "nome": "Allan Schore", "conceito": "neurociência do apego e regulação afetiva" },
+    { "nome": "Bessel van der Kolk", "conceito": "impacto do trauma no corpo e na mente" },
+    { "nome": "Marinus van IJzendoorn", "conceito": "padrões de apego validados em larga escala" }
+  ],
+
+  "discriminacao_identidade_pertencimento": [
+    { "nome": "Christia Spears Brown", "conceito": "discriminação e formação de identidade em jovens" },
+    { "nome": "Deborah Rivas-Drake", "conceito": "identidade étnico-racial em adolescentes" },
+    { "nome": "Iheoma U. Iruka", "conceito": "equidade racial no desenvolvimento infantil" },
+    { "nome": "Enrique Neblett", "conceito": "discriminação racial e saúde mental jovem" }
+  ],
+
+  "desenvolvimento_geral_padrao": [
+    { "nome": "Jean Piaget", "conceito": "estágios do desenvolvimento cognitivo" },
+    { "nome": "Lev Vygotsky", "conceito": "papel do contexto social na aprendizagem" },
+    { "nome": "Laurence Steinberg", "conceito": "desenvolvimento cerebral e comportamental na adolescência" },
+    { "nome": "Alison Gopnik", "conceito": "cognição infantil e curiosidade natural" },
+    { "nome": "Yves de La Taille", "conceito": "desenvolvimento moral na infância e adolescência" },
+    { "nome": "Paulo Freire", "conceito": "educação como prática de diálogo e autonomia" }
+  ]
+}

@@ -1,0 +1,54 @@
+generator client {
+  provider      = "prisma-client-js"
+  // Múltiplos alvos de binário: o ambiente Linux exato da HostGator pode
+  // variar entre contas. Isso aumenta a chance de o binário certo já estar
+  // disponível sem precisar investigar a distro/glibc do servidor.
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "rhel-openssl-1.0.x", "linux-musl"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  nome      String     @db.VarChar(255)
+  email     String     @unique @db.VarChar(255)
+  senhaHash String     @map("senha_hash") @db.VarChar(255)
+  criadoEm  DateTime   @default(now()) @map("criado_em")
+  questions Question[]
+
+  @@map("users")
+}
+
+model Question {
+  id             Int       @id @default(autoincrement())
+  userId         Int       @map("user_id")
+  textoPergunta  String    @map("texto_pergunta") @db.Text
+  textoResposta  String?   @map("texto_resposta") @db.Text
+  categoria      String?   @db.VarChar(100)
+  status         String    @default("pendente") @db.VarChar(20) // pendente | pago | respondido | erro
+  criadoEm       DateTime  @default(now()) @map("criado_em")
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments       Payment[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("questions")
+}
+
+model Payment {
+  id                   Int      @id @default(autoincrement())
+  questionId           Int      @map("question_id")
+  mercadopagoPaymentId String?  @map("mercadopago_payment_id") @db.VarChar(100)
+  valor                Decimal  @db.Decimal(10, 2)
+  status               String   @db.VarChar(50)
+  webhookPayload        Json?    @map("webhook_payload")
+  criadoEm              DateTime @default(now()) @map("criado_em")
+  question              Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@index([mercadopagoPaymentId])
+  @@map("payments")
+}
