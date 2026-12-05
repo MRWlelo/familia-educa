@@ -19,7 +19,7 @@ export const CATEGORIAS_VALIDAS: string[] = Object.keys(especialistasPorCategori
  */
 export function obterEspecialistas(categoria: string): Especialista[] {
   const chave = CATEGORIAS_VALIDAS.includes(categoria) ? categoria : CATEGORIA_PADRAO;
-  return (especialistasPorCategoria as Record<string, Especialista[]>)[chave];
+  return (especialistasPorCategoria as unknown as Record<string, Especialista[]>)[chave];
 }
 
 /**
